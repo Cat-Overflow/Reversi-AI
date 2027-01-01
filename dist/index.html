@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f4ec">
+<title>黑白棋 · Reversi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231b654f'/%3E%3Ccircle cx='15' cy='15' r='10' fill='%231a211e'/%3E%3Ccircle cx='25' cy='25' r='10' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="volume" viewBox="0 0 24 24"><path d="M11 4 5.8 8H3v8h2.8l5.2 4zM15 8c2.4 2.2 2.4 5.8 0 8m3-11c4 3.7 4 10.3 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5.8 8H3v8h2.8l5.2 4zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-2-7-2.5-10-1.5v14C5 17.5 10 18 12 20c2-2 7-2.5 10-1.5v-14C19 3.5 14 4 12 6v14"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></symbol>
+<symbol id="undoIcon" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h9c4 0 7 2 7 7"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9.5 17c0-3-4-4-4-8a6.5 6.5 0 0 1 13 0c0 4-4 5-4 8zM10 21h4"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3.5 9a9 9 0 1 1 .4 7M3.5 3.5V9H9"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="analyze" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+</svg>
+<header>
+ <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>黑白棋</h1><span class="english">REVERSI</span></div>
+ <nav>
+  <button id="sound" title="关闭音效" aria-label="关闭音效"><svg><use href="#volume"/></svg></button>
+  <button id="record"><svg><use href="#history"/></svg>棋谱</button>
+  <button id="rules"><svg><use href="#book"/></svg>规则</button>
+ </nav>
+</header>
+<main>
+ <section class="boardShell" aria-label="黑白棋盘">
+  <div class="board" id="board"></div>
+  <div class="coords" id="coords" aria-hidden="true"></div>
+  <div id="toast" role="status" hidden></div>
+ </section>
+ <aside>
+  <section class="card scores">
+   <div class="statusLine"><strong id="status" role="status">轮到你落子</strong><span id="round">第 1 手</span></div>
+   <div class="players">
+    <div id="black"><i class="disc dark"></i><div><span id="blackWho">你</span><b id="blackCount">2</b></div></div>
+    <div id="white"><i class="disc light"></i><div><span id="whiteWho">AI</span><b id="whiteCount">2</b></div></div>
+   </div>
+   <button class="stats" id="stats"><svg><use href="#analyze"/></svg><span id="info">等待 AI 落子</span><span class="details">分析</span></button>
+  </section>
+  <section class="card settings">
+   <div class="group">
+    <h2>AI 难度</h2>
+    <div class="seg" id="levels" role="group" aria-label="AI 难度">
+      <button>入门</button><button>标准</button><button aria-pressed="true">高手</button><button>大师</button>
+    </div>
+   </div>
+   <div class="group">
+    <h2>我的执子</h2>
+    <div class="seg colors" id="sides" role="group" aria-label="我的执子">
+     <button aria-pressed="true"><i class="disc dark"></i>黑棋<span>先手</span></button><button><i class="disc light"></i>白棋<span>后手</span></button>
+    </div>
+   </div>
+   <label class="toggle">显示可落子位置<input id="show" type="checkbox" role="switch" checked></label>
+   <div class="action">
+    <button id="undo" disabled><svg><use href="#undoIcon"/></svg>悔棋</button>
+    <button id="hint"><svg><use href="#bulb"/></svg>提示</button>
+    <button id="reset" class="primary"><svg><use href="#restart"/></svg>重新开局</button>
+   </div>
+  </section>
+ </aside>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="content"></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
